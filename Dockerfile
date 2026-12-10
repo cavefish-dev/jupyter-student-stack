@@ -51,7 +51,8 @@ RUN npm install --no-audit --no-fund && npm run build
 FROM ${BASE_IMAGE} AS base
 
 # Installed as the notebook user into ${CONDA_DIR} (the docker-stacks way).
-# Node.js comes from conda-forge: ~100 MB instead of ~285 MB from apt.
+# Node.js comes from conda-forge: ~100 MB instead of ~285 MB from apt. npm is
+# updated on its own, so its security fixes don't wait for a new Node.js build.
 # Language servers: Python, Bash, and Markdown (docker/lsp/markdown-language-server).
 RUN --mount=type=bind,source=docker/lsp/markdown-language-server,target=/tmp/markdown-language-server \
     mamba install -y -c conda-forge nodejs && \
@@ -67,6 +68,7 @@ RUN --mount=type=bind,source=docker/lsp/markdown-language-server,target=/tmp/mar
         python-lsp-server \
         bash_kernel && \
     python -m bash_kernel.install --sys-prefix && \
+    npm install -g --prefix "${CONDA_DIR}" npm@latest && \
     npm install -g --prefix "${CONDA_DIR}" bash-language-server && \
     npm pack /tmp/markdown-language-server --pack-destination /tmp && \
     npm install -g --prefix "${CONDA_DIR}" /tmp/jss-markdown-language-server-*.tgz && \
@@ -116,6 +118,7 @@ USER ${NB_UID}
 FROM base AS sql
 USER root
 RUN --mount=type=bind,source=docker/install,target=/tmp/install \
+    --mount=type=bind,source=docker/lsp/sql-language-server,target=/tmp/sql-language-server \
     bash /tmp/install/sql.sh && bash /tmp/install/cleanup.sh
 COPY examples/README.md examples/00-linux-bash-basics.ipynb examples/01-python-basics.ipynb examples/05-sql-basics.ipynb /opt/examples/
 USER ${NB_UID}
@@ -163,6 +166,7 @@ RUN --mount=type=bind,source=docker/install,target=/tmp/install \
 RUN --mount=type=bind,source=docker/install,target=/tmp/install \
     bash /tmp/install/c.sh && bash /tmp/install/cleanup.sh
 RUN --mount=type=bind,source=docker/install,target=/tmp/install \
+    --mount=type=bind,source=docker/lsp/sql-language-server,target=/tmp/sql-language-server \
     bash /tmp/install/sql.sh && bash /tmp/install/cleanup.sh
 RUN --mount=type=bind,source=docker/install,target=/tmp/install \
     --mount=type=bind,source=kernels/asm,target=/tmp/asm-kernel,rw \

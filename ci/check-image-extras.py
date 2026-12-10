@@ -1,7 +1,7 @@
 """Check an image's JupyterLab extras from inside it (run by ci/test-image-extras.sh).
 
 - jupyter-lsp finds the language servers the image should have, and each one
-  answers an LSP `initialize` (Markdown and PowerShell also report a warning).
+  answers an LSP `initialize` (Markdown, PowerShell and SQL also report a warning).
 - In images with PowerShell: the launcher extension is installed, and the
   terminals API still starts a terminal with the shell we ask for (the
   extension relies on that).
@@ -51,7 +51,7 @@ def lsp_session(argv, root, language, text, timeout=60):
                 length = int(value)
         return json.loads(proc.stdout.read(length))
 
-    uri = f"file://{root}/check.{ 'md' if language == 'markdown' else 'ps1' }"
+    uri = f"file://{root}/check.{ {'markdown': 'md', 'powershell': 'ps1'}.get(language, language) }"
     deadline = time.time() + timeout
     capabilities, diagnostics = None, []
     try:
@@ -83,6 +83,8 @@ def check_language_servers():
     expected = ["pylsp", "bash-language-server", "jss-markdown-language-server"]
     if shutil.which("pwsh"):
         expected.append("powershell-editor-services")
+    if os.path.exists("/opt/sql-language-server"):
+        expected.append("sql-language-server")
     for key in expected:
         argv = servers.get(key, {}).get("argv")
         check(bool(argv) and shutil.which(argv[0]) is not None, f"language server {key} is configured")
@@ -93,6 +95,8 @@ def check_language_servers():
         "jss-markdown-language-server": ("markdown", "# Title\n\nSee [the docs][nope].\n", "remark-lint"),
         # an alias: PSScriptAnalyzer warns about it
         "powershell-editor-services": ("powershell", "gci /tmp\n", "PSScriptAnalyzer"),
+        # a typo in a keyword: the SQL parser reports it
+        "sql-language-server": ("sql", "SELECT * FROM users WHER id = 1;\n", "sql"),
     }
     for key, (language, text, source) in samples.items():
         if key not in expected or key not in servers:
