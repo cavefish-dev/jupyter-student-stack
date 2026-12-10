@@ -1,0 +1,35 @@
+{
+  "name": "jss-powershell-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JupyterLab extension: a PowerShell terminal in the launcher and the command palette",
+  "keywords": [
+    "jupyter",
+    "jupyterlab",
+    "jupyterlab-extension"
+  ],
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/**/*.{d.ts,js}"
+  ],
+  "scripts": {
+    "build": "tsc && jupyter labextension build ."
+  },
+  "dependencies": {
+    "@jupyterlab/application": "^4.0.0",
+    "@jupyterlab/apputils": "^4.0.0",
+    "@jupyterlab/coreutils": "^6.0.0",
+    "@jupyterlab/launcher": "^4.0.0",
+    "@jupyterlab/services": "^7.0.0",
+    "@jupyterlab/ui-components": "^4.0.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.0.0",
+    "typescript": "~5.8.0"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "dist"
+  }
+}

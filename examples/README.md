@@ -13,3 +13,5 @@ To keep your changes, copy a notebook into `work/` first.
 | `04-c-basics.ipynb` | C | `c`, full |
 | `05-sql-basics.ipynb` | xeus-sqlite | `sql`, full |
 | `06-assembly-basics.ipynb` | x86-64 Assembly (NASM) | `asm`, full |
+| `07-csharp-basics.ipynb` | C# | `dotnet`, full |
+| `08-powershell-basics.ipynb` | PowerShell | `dotnet`, full |

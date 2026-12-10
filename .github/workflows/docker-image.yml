@@ -59,13 +59,15 @@ jobs:
           fi
           echo "build=${build}" >> "${GITHUB_OUTPUT}"
 
-  asm-kernel-tests:
+  # This repo's own kernels (kernels/<name>), tested on both architectures.
+  kernel-tests:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.build == 'true'
     strategy:
       fail-fast: false
       matrix:
+        kernel: [asm, dotnet]
         arch: [amd64, arm64]
     steps:
       - name: Checkout repository
@@ -78,10 +80,10 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Build test image
-        run: docker buildx build --platform linux/${{ matrix.arch }} --load -t asm-kernel-test -f kernels/asm/Dockerfile.test kernels/asm
+        run: docker buildx build --platform linux/${{ matrix.arch }} --load -t kernel-test -f kernels/${{ matrix.kernel }}/Dockerfile.test kernels/${{ matrix.kernel }}
 
-      - name: Run ASM kernel tests
-        run: docker run --rm --platform linux/${{ matrix.arch }} asm-kernel-test
+      - name: Run kernel tests
+        run: docker run --rm --platform linux/${{ matrix.arch }} kernel-test
 
   # Build the shared base once per architecture and push it, so every variant
   # is built on the exact same layers. Hubs and laptops then download the base
@@ -124,11 +126,11 @@ jobs:
 
   build-test-push:
     runs-on: ubuntu-latest
-    needs: [asm-kernel-tests, base]
+    needs: [kernel-tests, base]
     strategy:
       fail-fast: false # Allow all matrix jobs to complete even if one fails.
       matrix:
-        variant: [python, java, javascript, c, sql, asm, full]
+        variant: [python, java, javascript, c, sql, asm, dotnet, full]
         arch: [amd64, arm64]
     permissions:
       contents: read
@@ -181,6 +183,10 @@ jobs:
         if: matrix.arch == 'amd64'
         run: bash ci/test-examples.sh local/test:${{ matrix.variant }}
 
+      - name: Check language servers and the PowerShell terminal
+        if: matrix.arch == 'amd64'
+        run: bash ci/test-image-extras.sh local/test:${{ matrix.variant }}
+
       - name: Push image
         if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v6
@@ -202,7 +208,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [python, java, javascript, c, sql, asm, full]
+        variant: [python, java, javascript, c, sql, asm, dotnet, full]
     steps:
       - name: Log in to the Container registry
         uses: docker/login-action@v3

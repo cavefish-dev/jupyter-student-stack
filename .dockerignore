@@ -6,3 +6,8 @@ docs
 **/*.egg-info
 **/build
 **/.ipynb_checkpoints
+**/bin
+**/obj
+**/node_modules
+kernels/dotnet/powershell-terminal/lib
+kernels/dotnet/powershell-terminal/dist
