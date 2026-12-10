@@ -1,0 +1,29 @@
+name: Update the Docker Hub description
+
+# Docker Hub shows this repository's README.md (relative links are turned into
+# links to GitHub). Needs a Docker Hub token with read/write/delete scope.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'README.md'
+      - '.github/workflows/dockerhub-description.yml'
+  workflow_dispatch: # Update it by hand from the Actions tab.
+
+jobs:
+  dockerhub-description:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update the Docker Hub description from README.md
+        uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: cavefish/jupyter-student-stack
+          short-description: 'JupyterLab for teaching: Python, Bash, Java, JS/TS, C, SQL, x86-64 Assembly, C#, PowerShell kernels'
+          enable-url-completion: true
