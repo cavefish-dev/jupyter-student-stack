@@ -1,0 +1,16 @@
+{
+  "LanguageServerManager": {
+    "language_servers": {
+      "sql-language-server": {
+        "version": 2,
+        "display_name": "sql-language-server",
+        "argv": ["node", "/opt/sql-language-server/node_modules/sql-language-server/dist/bin/cli.js", "up", "--method", "stdio"],
+        "languages": ["sql"],
+        "mime_types": ["application/sql", "text/sql", "text/x-sql", "text/x-mysql", "text/x-mariadb", "text/x-pgsql"],
+        "urls": {
+          "home": "https://github.com/joe-re/sql-language-server"
+        }
+      }
+    }
+  }
+}

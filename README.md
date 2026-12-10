@@ -28,6 +28,8 @@ Every image includes Python and Bash. The full image includes everything.
 
 Each image is published for `amd64` and `arm64`; add `-amd64` or `-arm64` to a tag to pick one architecture (e.g. `java-latest-amd64`).
 
+The images are rebuilt every Monday to pick up security fixes. Each weekly build also gets a dated tag (e.g. `java-2026-12-14-amd64`, or `2026-12-14-amd64` for the full image), so you can pin a known version for a whole course.
+
 All variants are built on the **same base layers**, so once you have one image, switching to another only downloads that language's layers (a few hundred MB, not the whole image).
 
 ### Switching images on your computer
