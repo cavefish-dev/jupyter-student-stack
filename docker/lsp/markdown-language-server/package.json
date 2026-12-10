@@ -1,0 +1,19 @@
+{
+  "name": "jss-markdown-language-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markdown language server for notebooks: remark-language-server with remark-lint's recommended rules on by default",
+  "type": "module",
+  "bin": {
+    "jss-markdown-language-server": "server.js"
+  },
+  "files": [
+    "server.js"
+  ],
+  "dependencies": {
+    "remark": "^15.0.0",
+    "remark-lint-final-newline": "^3.0.0",
+    "remark-preset-lint-recommended": "^7.0.0",
+    "unified-language-server": "^4.0.0"
+  }
+}

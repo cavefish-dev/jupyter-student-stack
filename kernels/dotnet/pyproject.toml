@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dotnet-kernels"
+version = "0.1.0"
+description = "C# and PowerShell Jupyter kernels for students: each runs one long-lived .NET session"
+requires-python = ">=3.9"
+dependencies = ["ipykernel"]
+
+[project.entry-points.jupyter_lsp_spec_v1]
+powershell-editor-services = "dotnet_kernels.lsp:powershell_editor_services"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["dotnet_kernels"]
+
+[tool.setuptools.package-data]
+dotnet_kernels = ["host.ps1"]

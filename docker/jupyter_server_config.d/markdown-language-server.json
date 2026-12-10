@@ -1,0 +1,16 @@
+{
+  "LanguageServerManager": {
+    "language_servers": {
+      "jss-markdown-language-server": {
+        "version": 2,
+        "display_name": "Markdown (remark)",
+        "argv": ["jss-markdown-language-server", "--stdio"],
+        "languages": ["markdown", "ipythongfm", "gfm"],
+        "mime_types": ["text/x-gfm", "text/x-ipythongfm", "text/x-markdown"],
+        "urls": {
+          "home": "https://github.com/remarkjs/remark-language-server"
+        }
+      }
+    }
+  }
+}

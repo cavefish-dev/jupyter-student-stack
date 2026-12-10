@@ -4,11 +4,11 @@ Jupyter Student Stack is a set of Docker images designed for educational environ
 
 ## Features
 
-- **Multi-language support:** Kernels for Python, Bash, Java, JavaScript/TypeScript, C, SQL and x86-64 Assembly.
+- **Multi-language support:** Kernels for Python, Bash, Java, JavaScript/TypeScript, C, SQL, x86-64 Assembly, C# and PowerShell.
 - **One image per language, or all of them:** pick the smallest image that fits your course.
 - **Example notebooks:** every image includes `examples/` with the basics of each of its languages, refreshed on every start.
 - **Pre-installed extensions:** nbgrader, nbgitpuller, resource usage monitor, variable inspector, and JupyterLab RISE for presentations.
-- **Language servers:** code completion and diagnostics through jupyterlab-lsp (Python, Bash, and JavaScript/TypeScript and SQL in their images).
+- **Language servers:** code completion and diagnostics through jupyterlab-lsp (Python, Bash and Markdown in every image; JavaScript/TypeScript, SQL and PowerShell in their images).
 - **Spanish language pack:** JupyterLab interface available in Spanish.
 
 ## Image Variants
@@ -17,13 +17,14 @@ Every image includes Python and Bash. The full image includes everything.
 
 | Image | Kernels | Pull |
 |---|---|---|
-| full | Python, Bash, Java, JavaScript/TypeScript, C, SQL, Assembly | `docker pull cavefish/jupyter-student-stack:latest` |
+| full | Python, Bash, Java, JavaScript/TypeScript, C, SQL, Assembly, C#, PowerShell | `docker pull cavefish/jupyter-student-stack:latest` |
 | python | Python, Bash | `docker pull cavefish/jupyter-student-stack:python-latest` |
 | java | Python, Bash, Java | `docker pull cavefish/jupyter-student-stack:java-latest` |
 | javascript | Python, Bash, JavaScript/TypeScript | `docker pull cavefish/jupyter-student-stack:javascript-latest` |
 | c | Python, Bash, C | `docker pull cavefish/jupyter-student-stack:c-latest` |
 | sql | Python, Bash, SQL | `docker pull cavefish/jupyter-student-stack:sql-latest` |
 | asm | Python, Bash, x86-64 Assembly | `docker pull cavefish/jupyter-student-stack:asm-latest` |
+| dotnet | Python, Bash, C#, PowerShell | `docker pull cavefish/jupyter-student-stack:dotnet-latest` |
 
 Each image is published for `amd64` and `arm64`; add `-amd64` or `-arm64` to a tag to pick one architecture (e.g. `java-latest-amd64`).
 
@@ -65,6 +66,8 @@ singleuser:
       kubespawner_override: { image: "cavefish/jupyter-student-stack:sql-latest-amd64" }
     - display_name: "x86-64 Assembly"
       kubespawner_override: { image: "cavefish/jupyter-student-stack:asm-latest-amd64" }
+    - display_name: "C# & PowerShell"
+      kubespawner_override: { image: "cavefish/jupyter-student-stack:dotnet-latest-amd64" }
 ```
 
 ## Installed Kernels
@@ -76,6 +79,8 @@ singleuser:
 - **C** (jupyter-c-kernel: each cell is compiled and run as a whole program)
 - **SQL** (xeus-sqlite kernel)
 - **x86-64 Assembly** (NASM syntax, this repo's [step-by-step kernel](kernels/asm): an emulated CPU shows the registers after every cell and highlights what changed; same behaviour on amd64 and arm64)
+- **C#** (this repo's [kernel](kernels/dotnet): C# 14 scripting on .NET 10 with Roslyn; statements, methods and classes go straight into cells, and a last expression without `;` shows its value)
+- **PowerShell** (PowerShell 7.6 LTS, this repo's [kernel](kernels/dotnet): one session shared by every cell, with tab completion; the launcher's **PowerShell** button opens a PowerShell terminal, with colours that read well on light and dark themes)
 
 ## Example Notebooks
 
@@ -125,4 +130,6 @@ This image is tailored for use in schools, universities, and workshops. It provi
 ## Testing
 
 - ASM kernel unit tests: `docker build -f kernels/asm/Dockerfile.test -t asm-kernel-test kernels/asm && docker run --rm asm-kernel-test`
+- C# and PowerShell kernel tests: `docker build -f kernels/dotnet/Dockerfile.test -t dotnet-kernels-test kernels/dotnet && docker run --rm dotnet-kernels-test`
 - Run every example notebook in an image: `bash ci/test-examples.sh <image>`
+- Check an image's language servers and PowerShell terminal: `bash ci/test-image-extras.sh <image>`

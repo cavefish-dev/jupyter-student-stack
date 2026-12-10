@@ -13,3 +13,12 @@ dist/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# .NET
+bin/
+obj/
+
+# JupyterLab extension builds
+node_modules/
+kernels/dotnet/powershell-terminal/lib/
+kernels/dotnet/powershell-terminal/dist/
